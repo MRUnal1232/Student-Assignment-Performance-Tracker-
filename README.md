@@ -199,3 +199,66 @@ Screenshots of the main pages are in the [`screenshots/`](screenshots) folder.
 | ![Login](screenshots/login.png) | ![Admin dashboard](screenshots/admin-dashboard.png) |
 | **Teacher: evaluate submission** | **Student: assignments** |
 | ![Evaluate](screenshots/teacher-evaluate.png) | ![Student assignments](screenshots/student-assignments.png) |
+
+## Database screenshots
+
+MongoDB Atlas, database `student_assignment_tracker`.
+
+| Screenshot | What it shows |
+| --- | --- |
+| ![Collections](screenshots/mongodb/collections.png) | The database with its four collections: `assignments`, `classes`, `submissions`, `users` |
+| ![Users](screenshots/mongodb/users.png) | `users` collection: passwords are stored as bcrypt hashes |
+| ![Submissions](screenshots/mongodb/submissions.png) | `submissions` collection: `assignmentId` and `studentId` are ObjectId references |
+| ![Classes](screenshots/mongodb/classes.png) | `classes` collection: `classTeacherId` is an ObjectId reference to a teacher |
+| ![Assignments](screenshots/mongodb/assignments.png) | `assignments` collection: `teacherId` reference, `dueDate` and `totalMarks` |
+
+## API testing (Thunder Client)
+
+Each request was sent from Thunder Client in VS Code to `http://localhost:3000`.
+
+| # | Request | Expected result |
+| --- | --- | --- |
+| 1 | `POST /api/auth/login` with the admin email and password | `200 OK`, logged in |
+| 2 | `POST /api/auth/login` with a wrong password | `401 Unauthorized` |
+| 3 | `GET /api/users?role=student` (as admin) | `200 OK`, list of students |
+| 4 | `POST /api/users` (as admin) to add a student | `201 Created` |
+| 5 | `POST /api/auth/register` for a new student | `201 Created` |
+| 6 | `POST /api/assignments` as admin (only teachers may create) | `403 Forbidden` |
+| 7 | `POST /api/assignments` as a teacher | `201 Created` |
+| 8 | `GET /api/assignments` | `200 OK`, list of assignments |
+| 9 | `POST /api/submissions` as a student | `201 Created` |
+| 10 | `PUT /api/submissions/[id]` with marks above the total | `400 Bad Request` |
+| 11 | `PUT /api/submissions/[id]` with valid marks and feedback | `200 OK`, graded |
+
+**1. Login** (`POST /api/auth/login`, expected `200 OK`)
+![Login](screenshots/api/01-login.png)
+
+**2. Login with wrong password** (`POST /api/auth/login`, expected `401 Unauthorized`)
+![Login 401](screenshots/api/02-login-401.png)
+
+**3. Get students** (`GET /api/users?role=student`, expected `200 OK`)
+![Get users](screenshots/api/03-get-users.png)
+
+**4. Add a user** (`POST /api/users`, expected `201 Created`)
+![Add user](screenshots/api/04-add-user.png)
+
+**5. Register** (`POST /api/auth/register`, expected `201 Created`)
+![Register](screenshots/api/05-register.png)
+
+**6. Create assignment as admin** (`POST /api/assignments`, expected `403 Forbidden`)
+![Create assignment 403](screenshots/api/06-create-assignment-403.png)
+
+**7. Create assignment as teacher** (`POST /api/assignments`, expected `201 Created`)
+![Create assignment](screenshots/api/07-create-assignment.png)
+
+**8. Get assignments** (`GET /api/assignments`, expected `200 OK`)
+![Get assignments](screenshots/api/08-get-assignments.png)
+
+**9. Submit an answer** (`POST /api/submissions`, expected `201 Created`)
+![Submit](screenshots/api/09-submit.png)
+
+**10. Grade with too many marks** (`PUT /api/submissions/[id]`, expected `400 Bad Request`)
+![Grade 400](screenshots/api/10-grade-400.png)
+
+**11. Grade a submission** (`PUT /api/submissions/[id]`, expected `200 OK`)
+![Grade](screenshots/api/11-grade.png)
