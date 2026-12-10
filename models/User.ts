@@ -14,6 +14,9 @@ const userSchema = new Schema(
   { timestamps: { createdAt: true, updatedAt: false } }
 );
 
+// Admin lists filter users by role (and students by class).
+userSchema.index({ role: 1, className: 1 });
+
 export type UserDoc = InferSchemaType<typeof userSchema>;
 
 export const User = (models.User as Model<UserDoc>) || model<UserDoc>("User", userSchema);

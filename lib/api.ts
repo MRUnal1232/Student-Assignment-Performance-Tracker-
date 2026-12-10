@@ -57,7 +57,7 @@ export async function requireAuth(...roles: Role[]): Promise<SessionUser> {
   if (!session) throw new ApiError(401, "Please log in");
 
   await connectDB();
-  const user = await User.findById(session.id).lean();
+  const user = await User.findById(session.id).select("name email role className isActive").lean();
   if (!user) throw new ApiError(401, "Account not found");
   if (!user.isActive) throw new ApiError(403, "Your account has been deactivated");
   if (roles.length && !roles.includes(user.role)) {

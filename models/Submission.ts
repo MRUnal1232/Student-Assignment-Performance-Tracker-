@@ -14,6 +14,9 @@ const submissionSchema = new Schema({
 
 // One submission per student per assignment (resubmitting updates it).
 submissionSchema.index({ assignmentId: 1, studentId: 1 }, { unique: true });
+// Fast lookups for "my submissions" (students) and the status filters.
+submissionSchema.index({ studentId: 1, submittedAt: -1 });
+submissionSchema.index({ status: 1 });
 
 export type SubmissionDoc = InferSchemaType<typeof submissionSchema>;
 

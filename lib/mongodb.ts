@@ -16,7 +16,13 @@ export async function connectDB() {
   if (!uri) throw new Error("MONGODB_URI is not set. Add it to .env.local");
 
   if (!cache.promise) {
-    cache.promise = mongoose.connect(uri, { dbName: DB_NAME });
+    cache.promise = mongoose.connect(uri, {
+      dbName: DB_NAME,
+      family: 4, // use IPv4: on many Windows/home networks IPv6 lookups to Atlas hang for seconds
+      maxPoolSize: 10, // keep a few connections open and reuse them
+      serverSelectionTimeoutMS: 10000, // fail after 10s with a clear error instead of hanging
+      socketTimeoutMS: 30000,
+    });
   }
 
   try {

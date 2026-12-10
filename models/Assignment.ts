@@ -14,6 +14,10 @@ const assignmentSchema = new Schema(
   { timestamps: { createdAt: true, updatedAt: false } }
 );
 
+// Indexes make the common lookups fast: a teacher's assignments and a class's assignments, by due date.
+assignmentSchema.index({ teacherId: 1, dueDate: 1 });
+assignmentSchema.index({ className: 1, dueDate: 1 });
+
 export type AssignmentDoc = InferSchemaType<typeof assignmentSchema>;
 
 export const Assignment =

@@ -48,7 +48,7 @@ export default function StudentAssignmentsPage() {
         {shown?.map((a) => {
           const s = studentStatus(a);
           return (
-            <Link key={a._id} href={`/student/assignments/${a._id}`} className="card block hover:border-indigo-300">
+            <Link key={a._id} href={`/student/assignments/${a._id}`} className="card block card-hover">
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <p className="text-xs font-medium text-indigo-600">{a.subject}</p>
